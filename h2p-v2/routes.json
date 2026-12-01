@@ -1,0 +1,158 @@
+{
+ "home": {
+  "path": "/",
+  "title": "How2Peptide",
+  "h1": "Peptide Information.All in One Place.",
+  "desc": "How2Peptide collects what FDA labels, studies and clinics publish about peptides: dosing, reconstitution, research, safety and regulatory status, all sourced."
+ },
+ "peptides": {
+  "path": "/peptides/",
+  "title": "Peptide library · How2Peptide",
+  "h1": "Peptide library",
+  "desc": "Browse the How2Peptide library: source-cited reference pages on peptide dosing, reconstitution, safety and regulatory status."
+ },
+ "tesamorelin": {
+  "path": "/peptides/tesamorelin/",
+  "title": "Tesamorelin · How2Peptide",
+  "h1": "Tesamorelin Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about Tesamorelin dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "bpc-157": {
+  "path": "/peptides/bpc-157/",
+  "title": "BPC-157 · How2Peptide",
+  "h1": "BPC-157 Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about BPC-157 dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "semaglutide": {
+  "path": "/peptides/semaglutide/",
+  "title": "Semaglutide · How2Peptide",
+  "h1": "Semaglutide Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about Semaglutide dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "cjc-ipamorelin": {
+  "path": "/peptides/cjc-ipamorelin/",
+  "title": "CJC-1295 / Ipamorelin · How2Peptide",
+  "h1": "CJC-1295 / Ipamorelin Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about CJC-1295 / Ipamorelin dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "tirzepatide": {
+  "path": "/peptides/tirzepatide/",
+  "title": "Tirzepatide · How2Peptide",
+  "h1": "Tirzepatide Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about Tirzepatide dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "retatrutide": {
+  "path": "/peptides/retatrutide/",
+  "title": "Retatrutide · How2Peptide",
+  "h1": "Retatrutide Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about Retatrutide dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "tb-500": {
+  "path": "/peptides/tb-500/",
+  "title": "TB-500 · How2Peptide",
+  "h1": "TB-500 Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about TB-500 dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "ghk-cu": {
+  "path": "/peptides/ghk-cu/",
+  "title": "GHK-Cu · How2Peptide",
+  "h1": "GHK-Cu Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about GHK-Cu dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "sermorelin": {
+  "path": "/peptides/sermorelin/",
+  "title": "Sermorelin · How2Peptide",
+  "h1": "Sermorelin Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about Sermorelin dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "nad": {
+  "path": "/peptides/nad/",
+  "title": "NAD+ · How2Peptide",
+  "h1": "NAD+ Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about NAD+ dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "pt-141": {
+  "path": "/peptides/pt-141/",
+  "title": "PT-141 (Bremelanotide) · How2Peptide",
+  "h1": "PT-141 (Bremelanotide) Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about PT-141 (Bremelanotide) dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "mots-c": {
+  "path": "/peptides/mots-c/",
+  "title": "MOTS-c · How2Peptide",
+  "h1": "MOTS-c Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about MOTS-c dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "cagrilintide": {
+  "path": "/peptides/cagrilintide/",
+  "title": "Cagrilintide / CagriSema · How2Peptide",
+  "h1": "Cagrilintide / CagriSema Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about Cagrilintide / CagriSema dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "ubt251": {
+  "path": "/peptides/ubt251/",
+  "title": "UBT251 · How2Peptide",
+  "h1": "UBT251 Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about UBT251 dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "ara-290": {
+  "path": "/peptides/ara-290/",
+  "title": "ARA-290 (Cibinetide) · How2Peptide",
+  "h1": "ARA-290 (Cibinetide) Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about ARA-290 (Cibinetide) dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "ss-31": {
+  "path": "/peptides/ss-31/",
+  "title": "SS-31 (Elamipretide) · How2Peptide",
+  "h1": "SS-31 (Elamipretide) Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about SS-31 (Elamipretide) dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "tools": {
+  "path": "/tools/",
+  "title": "Tools · How2Peptide",
+  "h1": "Tools",
+  "desc": "Free How2Peptide tools: a units calculator with syringe diagram, a printable peptide log, and the bacteriostatic water guide."
+ },
+ "methodology": {
+  "path": "/methodology/",
+  "title": "Methodology · How2Peptide",
+  "h1": "How we source",
+  "desc": "How How2Peptide sources its pages: every number links to an identifiable source, and we never merge sources into a recommended dose."
+ },
+ "about": {
+  "path": "/about/",
+  "title": "About · How2Peptide",
+  "h1": "About",
+  "desc": "How2Peptide is a standalone, source-driven peptide reference. It sells nothing and no one pays to be listed."
+ },
+ "disclaimer": {
+  "path": "/disclaimer/",
+  "title": "Disclaimer · How2Peptide",
+  "h1": "Disclaimer",
+  "desc": "How2Peptide is an educational reference, not medical advice."
+ },
+ "corrections": {
+  "path": "/corrections/",
+  "title": "Corrections · How2Peptide",
+  "h1": "Corrections",
+  "desc": "Report a wrong number, broken link or outdated source on How2Peptide."
+ },
+ "bac-water": {
+  "path": "/bac-water/",
+  "title": "Bacteriostatic water (BAC water) · How2Peptide",
+  "h1": "Bacteriostatic Water (BAC Water)",
+  "desc": "Bacteriostatic water (BAC water) is sterile water with a small amount of benzyl alcohol added to slow the growth of germs. Its label says it is only for…"
+ },
+ "news": {
+  "path": "/news/",
+  "title": "News & articles · How2Peptide",
+  "h1": "News & articles",
+  "desc": "Regulatory updates, research news and plain-language peptide explainers from How2Peptide, every article sourced."
+ },
+ "news/what-are-peptides": {
+  "path": "/news/what-are-peptides/",
+  "title": "What Are Peptides? A Plain-Language Guide · How2Peptide",
+  "h1": "What Are Peptides? A Plain-Language Guide",
+  "desc": "Peptides are short chains of amino acids. Your body makes many of them, some are approved medicines, and the label on a vial tells you a lot about what…"
+ }
+}
