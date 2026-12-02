@@ -1,5 +1,5 @@
 {
- "build": "2.1.5-20261201-1940",
- "version": "2.1.5",
- "note": "Audit fixes: SS-31 wording/consistency, HHS policy detail on BPC-157, TB-500, MOTS-c"
+ "build": "2.1.6-20261201-2255",
+ "version": "2.1.6",
+ "note": "Provider-source audit: 36 corrections across 18 pages, incl. MOTS-c per-injection dose; Alpha Rejuvenation removed (clinic closed); new Semax and Selank pages"
 }

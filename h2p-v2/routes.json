@@ -107,6 +107,18 @@
   "h1": "SS-31 (Elamipretide) Dosage Chart & Protocol",
   "desc": "What labels, studies and clinics publish about SS-31 (Elamipretide) dosing, reconstitution, safety and regulatory status, with sources side by side."
  },
+ "semax": {
+  "path": "/peptides/semax/",
+  "title": "Semax · How2Peptide",
+  "h1": "Semax Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about Semax dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
+ "selank": {
+  "path": "/peptides/selank/",
+  "title": "Selank · How2Peptide",
+  "h1": "Selank Dosage Chart & Protocol",
+  "desc": "What labels, studies and clinics publish about Selank dosing, reconstitution, safety and regulatory status, with sources side by side."
+ },
  "tools": {
   "path": "/tools/",
   "title": "Tools · How2Peptide",
