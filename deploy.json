@@ -1,5 +1,5 @@
 {
- "build": "2.1.4-20261201-1910",
- "version": "2.1.4",
- "note": "Pipeline test (version bump only)"
+ "build": "2.1.5-20261201-1940",
+ "version": "2.1.5",
+ "note": "Audit fixes: SS-31 wording/consistency, HHS policy detail on BPC-157, TB-500, MOTS-c"
 }

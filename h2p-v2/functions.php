@@ -6,7 +6,7 @@
  * Content lives in assets/app.js + prerender/*.html and is regenerated from the prototype.
  */
 if (!defined('ABSPATH')) exit;
-define('H2P2_VER', '2.1.4');
+define('H2P2_VER', '2.1.5');
 
 add_action('after_setup_theme', function () {
   add_theme_support('title-tag');
