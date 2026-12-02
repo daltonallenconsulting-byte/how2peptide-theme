@@ -2,13 +2,13 @@
 /**
  * Plugin Name: H2P Deploy
  * Description: Keeps the How2Peptide theme (h2p-v2) in sync with its public GitHub repository. Checks hourly, deploys new builds, health-checks the site and rolls back automatically if it breaks.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: How2Peptide
  * Requires PHP: 7.4
  */
 if (!defined('ABSPATH')) exit;
 
-define('H2PD_VER', '1.0.0');
+define('H2PD_VER', '1.0.1');
 define('H2PD_OPT', 'h2pd_settings');
 define('H2PD_STATE', 'h2pd_state');
 define('H2PD_THEME', 'h2p-v2');          // theme folder that gets replaced
@@ -44,15 +44,28 @@ add_action(H2PD_HOOK, function () {
 /* ---------------- GitHub ---------------- */
 function h2pd_repo_ok($repo) { return (bool) preg_match('~^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$~', $repo); }
 /** deploy.json at the repo root: {"build":"2.1.4-20261201-1830","version":"2.1.4","commit_note":"..."} */
+/** Latest commit SHA on the branch (GitHub API, no token). Falls back to the branch name if the API is unavailable. */
+function h2pd_remote_sha() {
+  $o = h2pd_settings();
+  $r = wp_remote_get('https://api.github.com/repos/' . $o['repo'] . '/commits/' . rawurlencode($o['branch']), ['timeout' => 20, 'headers' => ['Accept' => 'application/vnd.github.sha', 'User-Agent' => 'H2P-Deploy']]);
+  if (!is_wp_error($r) && wp_remote_retrieve_response_code($r) === 200) {
+    $sha = trim(wp_remote_retrieve_body($r));
+    if (preg_match('~^[0-9a-f]{40}$~', $sha)) return $sha;
+  }
+  return '';
+}
 function h2pd_remote_manifest() {
   $o = h2pd_settings();
   if (!h2pd_repo_ok($o['repo'])) return new WP_Error('h2pd', 'Repository is not set (owner/name).');
-  $url = 'https://raw.githubusercontent.com/' . $o['repo'] . '/' . rawurlencode($o['branch']) . '/deploy.json?t=' . time();
+  $sha = h2pd_remote_sha();
+  $ref = $sha ?: rawurlencode($o['branch']);
+  $url = 'https://raw.githubusercontent.com/' . $o['repo'] . '/' . $ref . '/deploy.json';
   $r = wp_remote_get($url, ['timeout' => 20, 'headers' => ['Cache-Control' => 'no-cache']]);
   if (is_wp_error($r)) return $r;
   if (wp_remote_retrieve_response_code($r) !== 200) return new WP_Error('h2pd', 'Could not read deploy.json (HTTP ' . wp_remote_retrieve_response_code($r) . ').');
   $j = json_decode(wp_remote_retrieve_body($r), true);
   if (!is_array($j) || empty($j['build'])) return new WP_Error('h2pd', 'deploy.json has no "build" value.');
+  $j['_sha'] = $sha;
   return $j;
 }
 
@@ -79,7 +92,8 @@ function h2pd_deploy($m) {
     $o = h2pd_settings();
     require_once ABSPATH . 'wp-admin/includes/file.php';
     if (!WP_Filesystem()) throw new Exception('WordPress could not get direct file access.');
-    $zipurl = 'https://codeload.github.com/' . $o['repo'] . '/zip/refs/heads/' . rawurlencode($o['branch']);
+    $zipurl = !empty($m['_sha']) ? 'https://codeload.github.com/' . $o['repo'] . '/zip/' . $m['_sha']
+                                 : 'https://codeload.github.com/' . $o['repo'] . '/zip/refs/heads/' . rawurlencode($o['branch']);
     $tmp = download_url($zipurl, 120);
     if (is_wp_error($tmp)) throw new Exception('Download failed: ' . $tmp->get_error_message());
     $work = WP_CONTENT_DIR . '/upgrade/h2pd-' . wp_generate_password(8, false);
@@ -113,7 +127,7 @@ function h2pd_deploy($m) {
     }
     $s = h2pd_state();
     $s['prev_build'] = $s['build'];
-    $s['build'] = $m['build']; $s['deployed_at'] = time();
+    $s['build'] = $m['build']; $s['commit'] = $m['_sha'] ?? ''; $s['deployed_at'] = time();
     h2pd_save_state($s);
     h2pd_log('Deployed ' . $m['build'] . (!empty($m['note']) ? ' — ' . $m['note'] : '') . '.', true);
     delete_transient('h2pd_lock');
@@ -186,10 +200,10 @@ function h2pd_page() {
     <p>Keeps the <strong>H2P 2</strong> theme in sync with GitHub. New builds are checked hourly, validated, installed, health-checked and rolled back automatically if the site doesn't load.</p>
     <table class="widefat striped" style="max-width:820px">
       <tr><th style="width:220px">Live theme version</th><td><?php echo esc_html($theme->get('Version') ?: '—'); ?></td></tr>
-      <tr><th>Deployed build</th><td><?php echo esc_html($s['build'] ?: 'none yet (installed manually)'); ?> <span style="color:#666">· <?php echo $f($s['deployed_at']); ?></span></td></tr>
+      <tr><th>Deployed build</th><td><?php echo esc_html($s['build'] ?: 'none yet (installed manually)'); ?><?php if (!empty($s['commit'])) echo ' <code>' . esc_html(substr($s['commit'], 0, 7)) . '</code>'; ?> <span style="color:#666">· <?php echo $f($s['deployed_at']); ?></span></td></tr>
       <tr><th>Last check</th><td><?php echo $f($s['last_check']); ?> — <?php echo esc_html($s['last_msg']); ?></td></tr>
       <tr><th>Next automatic check</th><td><?php echo $o['auto'] && $o['repo'] ? $f($next) : 'Off'; ?></td></tr>
-      <tr><th>Rollback available</th><td><?php echo is_dir(WP_CONTENT_DIR . '/h2pd-backup') ? 'Yes (' . esc_html($s['prev_build'] ?? 'previous version') . ')' : 'No'; ?></td></tr>
+      <tr><th>Rollback available</th><td><?php echo is_dir(WP_CONTENT_DIR . '/h2pd-backup') ? 'Yes (' . esc_html(!empty($s['prev_build']) ? $s['prev_build'] : 'the version installed before the last deploy') . ')' : 'No'; ?></td></tr>
     </table>
 
     <h2>Actions</h2>
